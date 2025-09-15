@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Calculator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .calc-box {
+      max-width: 350px;
+      margin: 40px auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      background: #e714dc;
+    }
+    .btn {
+      width: 70px;
+      margin: 5px;
+    }
+    #display {
+      height: 50px;
+      text-align: right;
+      font-size: 22px;
+      padding: 10px;
+      border: 1px solid #aaa;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      background: white;
+    }
+  </style>
+</head>
+<body class="bg-light">
+
+<div class="calc-box shadow">
+  <h2 class="text-center mb-5 text-primary">Calculator</h2>
+  
+  <input type="text" id="display" class="form-control mb-2" readonly>
+
+  <div class="row text-center">
+    <!-- Numbers on Left in proper grid -->
+    <div class="col-9">
+      <div>
+        <button class="btn btn-secondary" onclick="press('7')">7</button>
+        <button class="btn btn-secondary" onclick="press('8')">8</button>
+        <button class="btn btn-secondary" onclick="press('9')">9</button>
+      </div>
+      <div>
+        <button class="btn btn-secondary" onclick="press('4')">4</button>
+        <button class="btn btn-secondary" onclick="press('5')">5</button>
+        <button class="btn btn-secondary" onclick="press('6')">6</button>
+      </div>
+      <div>
+        <button class="btn btn-secondary" onclick="press('1')">1</button>
+        <button class="btn btn-secondary" onclick="press('2')">2</button>
+        <button class="btn btn-secondary" onclick="press('3')">3</button>
+      </div>
+      <div>
+        <button class="btn btn-secondary" onclick="press('0')">0</button>
+        <button class="btn btn-secondary" onclick="press('.')">.</button>
+        <button class="btn btn-success" onclick="calculate()">=</button>
+      </div>
+    </div>
+
+    <!-- Operators neatly in column -->
+    <div class="col-3">
+      <button class="btn btn-warning w-100 mb-2" onclick="press('/')">/</button>
+      <button class="btn btn-warning w-100 mb-2" onclick="press('')"></button>
+      <button class="btn btn-warning w-100 mb-2" onclick="press('-')">-</button>
+      <button class="btn btn-warning w-100 mb-2" onclick="press('+')">+</button>
+    </div>
+  </div>
+
+  <!-- Clear Button -->
+  <button class="btn btn-danger w-100 mt-3" onclick="clr()">Clear</button>
+</div>
+
+<script>
+  let display = document.getElementById("display");
+
+  function press(num){
+    display.value += num;
+  }
+
+  function calculate(){
+    try {
+      display.value = eval(display.value);
+    } catch (e) {
+      alert("Invalid Input");
+    }
+  }
+
+  function clr(){
+    display.value = "";
+  }
+</script>
+
+</body>
+</html>
